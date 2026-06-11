@@ -1,40 +1,32 @@
 # 🍃 EcoDrop - Bank Sampah Digital
 
-**EcoDrop** adalah aplikasi berbasis web yang dirancang untuk mengelola sistem operasional Bank Sampah secara digital. Aplikasi ini mendigitalisasi proses penyetoran sampah kering dari warga (nasabah) dan mengonversinya menjadi saldo digital rupiah yang dapat dicairkan melalui berbagai metode pembayaran.
+**EcoDrop** adalah platform berbasis web yang dirancang untuk mendigitalisasi manajemen operasional Bank Sampah. Aplikasi ini bertujuan membantu masyarakat (nasabah) mengonversi sampah kering bernilai ekonomi menjadi saldo rupiah digital secara transparan, sekaligus mempermudah pengelola (admin) dalam memvalidasi timbangan dan mengatur arus kas pencairan dana.
 
 ---
 
-## 🚀 Fitur Utama
+## 📌 Alur Kerja Sistem (Workflow)
 
-### 👤 Fitur Customer / Warga (Nasabah)
-* **Dashboard Saldo:** Menampilkan akumulasi total saldo tabungan rupiah secara *real-time*.
-* **Ajukan Setor Sampah:** Form input setoran sampah kering berdasarkan kategori komoditas dan berat bersih tumpukan (Kg).
-* **Auto-Create Profil:** Sistem otomatis membuat profil entitas nasabah baru di latar belakang saat setoran pertama dikirim.
-* **Pencairan Saldo:** Fitur penarikan dana dengan 3 opsi fleksibel: **QRIS**, **Transfer Bank**, dan **Tarik Tunai (Cash)** di Drop Point.
-
-### ⚙️ Fitur Admin (Pengelola)
-* **Dashboard Statistik:** Menampilkan rangkuman total warga aktif, jumlah antrean masuk, dan variasi kategori sampah.
-* **Kelola Kategori Sampah:** Manajemen data master jenis sampah beserta penentuan harga beli per kilogramnya.
-* **Validasi Setoran Sampah:** Panel verifikasi untuk menyetujui atau menolak berkas klaim timbangan sampah dari warga.
-* **Sistem Log Keamanan:** Otomatisasi penambahan saldo dompet warga secara instan begitu status setoran diubah menjadi *Disetujui*.
-* **Reset ID TRX:** Fitur satu tombol untuk mengosongkan riwayat antrean dan mengembalikan nomor urut ID Transaksi kembali ke angka 1.
+Aplikasi EcoDrop mengintegrasikan dua peran utama (Warga & Admin) dalam satu ekosistem linier:
+1. **Registrasi Akun Baru:** Warga mendaftarkan diri secara mandiri melalui sistem login.
+2. **Pengajuan Setoran:** Warga memilih kategori sampah (misal: Plastik, Kertas, Logam) dan memasukkan berat estimasi (Kg) melalui form setoran.
+3. **Auto-Profil Nasabah:** Jika pengguna baru pertama kali menyetor, sistem otomatis membuatkan profil dompet digital di latar belakang agar kebal dari eror database kosong.
+4. **Validasi Admin:** Transaksi masuk ke antrean admin dengan status `Pending`. Admin memeriksa kesesuaian fisik sampah dan timbangan di lapangan.
+5. **Pencatatan Finansial:** * Jika **Disetujui**: Status berubah, dan saldo warga otomatis bertambah otomatis dihitung dari `berat * harga per Kg`.
+   * Jika **Ditolak**: Status berubah, dan tidak ada penambahan saldo.
+6. **Pencairan Dana (Withdrawal):** Warga dapat mencairkan akumulasi saldonya kapan saja dengan 3 pilihan fleksibel: **QRIS**, **Transfer Bank**, atau **Uang Tunai (Cash)**.
 
 ---
 
-## 🛠️ Tech Stack & Spesifikasi
+## 👥 Hak Akses & Cakupan Fitur
 
-* **Framework:** Laravel 12.61.1
-* **Bahasa Pemrograman:** PHP 8.2.12
-* **Database:** MySQL / MariaDB
-* **CSS Framework:** Tailwind CSS (Laravel Breeze Layout)
-* **Server Lokal:** PHP Artisan Development Server
+### 1. Panel Warga / Nasabah (Customer Side)
+* **Informasi Saldo Terpusat:** Menampilkan sisa saldo tabungan digital warga secara *real-time* pada halaman dashboard utama.
+* **Sistem Setor Sampah Kering:** Form pengajuan tabungan sampah kering yang mudah dipahami lengkap dengan integrasi harga per kategori.
+* **Modul Tarik Saldo Multipembayaran:** Menyediakan opsi penarikan saldo menggunakan metode QRIS, Transfer Bank, atau Cash (Uang Tunai) di Drop Point terdekat.
 
----
-
-## 📦 Langkah Instalasi Proyek
-
-Jika ingin menjalankan proyek ini di perangkat baru, ikuti instruksi berikut:
-
-1. **Clone & Masuk ke Direktori Proyek**
-   ```bash
-   cd ecodrop
+### 2. Panel Pengelola (Admin Side)
+* **Metrik Statistik Bank Sampah:** Menampilkan rangkuman total warga yang bergabung, jumlah berkas antrean yang harus divalidasi, dan jumlah kategori sampah aktif.
+* **Manajemen Master Kategori:** Otoritas penuh untuk menambah, mengubah harga per kilogram, atau menghapus komoditas sampah mengikuti fluktuasi pasar.
+* **Validasi & Eksekusi Antrean:** Konsol kendali untuk menyetujui/menolak pengajuan setoran serta memantau log riwayat transaksi.
+* **Fungsi Hapus & Reset Sistem:** * **Hapus Antrean:** Menghapus rekaman log tertentu yang salah input.
+   * **Reset ID TRX:** Mengosongkan seluruh tabel transaksi dan mengembalikan penomoran ID urutan kembali ke angka 1 untuk siklus pembukuan baru.
