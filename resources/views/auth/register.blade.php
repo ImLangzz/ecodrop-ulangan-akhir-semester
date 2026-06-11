@@ -1,55 +1,52 @@
 <x-guest-layout>
-    <div class="w-full max-w-xl mx-auto px-6 py-4" x-data="{ show: false }" x-init="setTimeout(() => show = true, 50)">
-        <div class="bg-white/90 backdrop-blur-xl p-10 md:p-12 rounded-[32px] shadow-2xl border border-white/50" 
-             x-show="show" 
-             x-transition:enter="transition ease-out duration-500" 
-             x-transition:enter-start="opacity-0 translate-y-4" 
-             x-transition:enter-end="opacity-100 translate-y-0"
-             style="display: none;">
+    <div class="min-h-screen bg-cover bg-center flex items-center justify-center p-4" style="background-image: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop');">
+        
+        <div class="bg-[#F4FBF7]/95 p-8 rounded-3xl shadow-xl border border-white max-w-md w-full text-center">
             
-            <div class="text-center mb-8">
-                <span class="text-6xl block mb-3 animate-pulse">🌱</span>
-                <h2 class="text-4xl font-black text-gray-800 tracking-tight">Daftar Akun Baru</h2>
-                <p class="text-base font-bold text-emerald-600 mt-2 max-w-sm mx-auto leading-relaxed">Mulai langkah nyata pilah sampah raih berkah finansial</p>
+            <div class="flex justify-center mb-4">
+                <div class="text-4xl bg-emerald-100 p-3 rounded-full">🌱</div>
             </div>
 
-            <form method="POST" action="{{ route('register') }}" class="space-y-5">
+            <h2 class="text-3xl font-bold text-gray-800 mb-1">Daftar Akun Baru</h2>
+            <p class="text-emerald-700 text-xs font-semibold mb-6">Mulai langkah nyata pilah sampah raih berkah finansial</p>
+
+            <form method="POST" action="{{ route('register') }}" class="text-left">
                 @csrf
-                
-                <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">Nama Lengkap Sesuai KTP</label>
-                    <input type="text" name="name" :value="old('name')" class="w-full bg-white/60 border-2 border-emerald-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-600 py-3.5 px-5 text-lg font-bold text-gray-900 transition-all shadow-sm" required autofocus autocomplete="name">
-                    <x-input-error :messages="$errors->get('name')" class="mt-2 text-sm font-bold" />
+
+                <div class="mb-3">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Nama Lengkap Sesuai KTP</label>
+                    <input id="name" type="text" name="name" :value="old('name')" required autofocus class="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-700 shadow-sm">
+                    <x-input-error :messages="$errors->get('name')" class="mt-1" />
                 </div>
 
-                <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">Alamat Surat Elektronik (Email)</label>
-                    <input type="email" name="email" :value="old('email')" class="w-full bg-white/60 border-2 border-emerald-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-600 py-3.5 px-5 text-lg font-bold text-gray-900 transition-all shadow-sm" required autocomplete="username">
-                    <x-input-error :messages="$errors->get('email')" class="mt-2 text-sm font-bold" />
+                <div class="mb-3">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Alamat Surat Elektronik (Email)</label>
+                    <input id="email" type="email" name="email" :value="old('email')" required class="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-700 shadow-sm">
+                    <x-input-error :messages="$errors->get('email')" class="mt-1" />
                 </div>
 
-                <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">Kata Sandi Baru</label>
-                    <input type="password" name="password" class="w-full bg-white/60 border-2 border-emerald-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-600 py-3.5 px-5 text-lg font-bold text-gray-900 transition-all shadow-sm" required autocomplete="new-password">
-                    <x-input-error :messages="$errors->get('password')" class="mt-2 text-sm font-bold" />
+                <div class="mb-3">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Kata Sandi Baru</label>
+                    <input id="password" type="password" name="password" required class="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-700 shadow-sm">
+                    <x-input-error :messages="$errors->get('password')" class="mt-1" />
                 </div>
 
-                <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">Ulangi Kata Sandi Baru</label>
-                    <input type="password" name="password_confirmation" class="w-full bg-white/60 border-2 border-emerald-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-600 py-3.5 px-5 text-lg font-bold text-gray-900 transition-all shadow-sm" required autocomplete="new-password">
-                    <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2 text-sm font-bold" />
+                <div class="mb-5">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Ulangi Kata Sandi Baru</label>
+                    <input id="password_confirmation" type="password" name="password_confirmation" required class="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-700 shadow-sm">
+                    <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
                 </div>
 
-                <div class="flex items-center justify-between pt-2 border-t border-gray-100">
-                    <a href="{{ route('login') }}" class="text-base font-black text-emerald-600 hover:text-emerald-500 underline transition-colors">&larr; Sudah terdaftar? Masuk di sini</a>
-                </div>
-
-                <div class="pt-2">
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xl py-4.5 rounded-2xl shadow-xl hover:shadow-emerald-600/30 transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer">
+                <div class="space-y-4">
+                    <button type="submit" class="w-full bg-[#00A884] hover:bg-[#008F6F] text-white font-bold py-3 px-4 rounded-xl shadow-md transition transform hover:-translate-y-0.5 text-center">
                         Selesaikan Registrasi 🎉
                     </button>
+                    
+                    <div class="text-center">
+                        <a href="{{ route('login') }}" class="text-xs font-bold text-emerald-600 hover:underline">&larr; Sudah terdaftar? Masuk di sini</a>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
-</x-app-layout>
+</x-guest-layout>

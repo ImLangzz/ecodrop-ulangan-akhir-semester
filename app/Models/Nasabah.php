@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models; // KUNCI KEDUA: Pastikan folder dan baris ini sama persis huruf besar kecilnya!
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,24 +9,17 @@ class Nasabah extends Model
 {
     use HasFactory;
 
-    // Menentukan nama tabel di database secara manual agar aman
     protected $table = 'nasabah';
 
-    /**
-     * Kolom yang boleh diisi otomatis oleh PenarikanController
-     */
+    protected $primaryKey = 'id';
+    public $incrementing = true;
+    protected $keyType = 'int';
+
+    // Daftarkan no_hp di sini agar tidak terkena Mass Assignment Error
     protected $fillable = [
         'user_id',
+        'saldo_sekarang',
         'alamat',
-        'no_hp',
-        'saldo_sekarang'
+        'no_hp', // <--- Wajib ada di sini
     ];
-
-    /**
-     * Relasi balik ke model User
-     */
-    public function user()
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
 }

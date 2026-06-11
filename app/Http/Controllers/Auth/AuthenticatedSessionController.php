@@ -12,7 +12,7 @@ use Illuminate\View\View;
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Display the login view.
+     * Menampilkan halaman login
      */
     public function create(): View
     {
@@ -20,7 +20,7 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Memproses percobaan login masuk
      */
     public function store(LoginRequest $request): RedirectResponse
     {
@@ -28,11 +28,13 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // KUNCI CODES: Mengabaikan intended URL bawaan laravel agar terhindar dari
+        // error otomatis mengarah ke halaman profil saat sesinya habis/logout paksa.
+        return redirect()->route('dashboard');
     }
 
     /**
-     * Destroy an authenticated session.
+     * Memproses logout (Keluar dari sistem)
      */
     public function destroy(Request $request): RedirectResponse
     {

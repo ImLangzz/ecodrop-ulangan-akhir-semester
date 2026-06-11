@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\KategoriSampah;
 
@@ -9,7 +10,6 @@ class KategoriSampahController extends Controller
 {
     public function index()
     {
-        // Mengambil semua data untuk dikirim ke kategori_index.blade.php
         $kategori = KategoriSampah::all();
         return view('admin.kategori_index', compact('kategori'));
     }
@@ -23,48 +23,35 @@ class KategoriSampahController extends Controller
     {
         $request->validate([
             'nama_kategori' => 'required|string|max:255',
-            'harga_per_kg'  => 'required|numeric|min:0',
-            'deskripsi'     => 'nullable|string'
+            'harga_per_kg' => 'required|numeric|min:0',
         ]);
 
-        KategoriSampah::create([
-            'nama_kategori' => $request->nama_kategori,
-            'harga_per_kg'  => $request->harga_per_kg,
-            'deskripsi'     => $request->deskripsi
-        ]);
-
-        return redirect()->route('kategori.index')->with('status', 'Kategori barang baru berhasil ditambahkan!');
+        KategoriSampah::create($request->all());
+        return redirect()->route('admin.kategori')->with('status', 'Kategori berhasil ditambahkan!');
     }
 
     public function edit($id)
     {
-        $item = KategoriSampah::findOrFail($id);
-        return view('admin.kategori_edit', compact('item'));
+        $kategori = KategoriSampah::findOrFail($id);
+        return view('admin.kategori_edit', compact('kategori'));
     }
 
     public function update(Request $request, $id)
     {
         $request->validate([
             'nama_kategori' => 'required|string|max:255',
-            'harga_per_kg'  => 'required|numeric|min:0',
-            'deskripsi'     => 'nullable|string'
+            'harga_per_kg' => 'required|numeric|min:0',
         ]);
 
-        $item = KategoriSampah::findOrFail($id);
-        $item->update([
-            'nama_kategori' => $request->nama_kategori,
-            'harga_per_kg'  => $request->harga_per_kg,
-            'deskripsi'     => $request->deskripsi
-        ]);
+        $kategori = KategoriSampah::findOrFail($id);
+        $kategori->update($request->all());
 
-        return redirect()->route('kategori.index')->with('status', 'Kategori barang berhasil diperbarui!');
+        return redirect()->route('admin.kategori')->with('status', 'Kategori berhasil diperbarui!');
     }
 
     public function destroy($id)
     {
-        $item = KategoriSampah::findOrFail($id);
-        $item->delete();
-
-        return redirect()->route('kategori.index')->with('status', 'Kategori barang berhasil dihapus!');
+        KategoriSampah::findOrFail($id)->delete();
+        return redirect()->route('admin.kategori')->with('status', 'Kategori berhasil dihapus!');
     }
 }

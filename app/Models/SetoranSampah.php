@@ -11,21 +11,17 @@ class SetoranSampah extends Model
 
     protected $table = 'setoran_sampah';
 
-    // AMAN: Hanya kolom-kolom ini yang boleh diisi dari input form form user.
-    // Kolom 'status' sengaja tidak dimasukkan agar tidak bisa di-bypass menjadi 'approved' oleh user jail.
     protected $fillable = [
         'nasabah_id',
         'kategori_sampah_id',
-        'berat_kg',
+        'berat_kg', 
         'total_harga',
-        'tanggal_setor',
+        'status',
+        'tanggal_setor', // <--- Wajib ditambahkan di sini
     ];
 
-    public function kategoriSampah()
+    public function kategori()
     {
-        return $this->belongsTo(KategoriSampah::class, 'kategori_sampah_id')->withDefault([
-            'nama_kategori' => 'Tidak Diketahui',
-            'harga_per_kg' => 0
-        ]);
+        return $this->belongsTo(KategoriSampah::class, 'kategori_sampah_id');
     }
 }

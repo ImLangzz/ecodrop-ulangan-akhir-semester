@@ -1,48 +1,43 @@
 <x-guest-layout>
-    <div class="w-full max-w-xl mx-auto px-6 py-4" x-data="{ show: false }" x-init="setTimeout(() => show = true, 50)">
-        <div class="bg-white/90 backdrop-blur-xl p-10 md:p-12 rounded-[32px] shadow-2xl border border-white/50" 
-             x-show="show" 
-             x-transition:enter="transition ease-out duration-500" 
-             x-transition:enter-start="opacity-0 translate-y-4" 
-             x-transition:enter-end="opacity-100 translate-y-0"
-             style="display: none;">
+    <div class="min-h-screen bg-cover bg-center flex items-center justify-center p-4" style="background-image: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop');">
+        
+        <div class="bg-[#F4FBF7]/95 p-8 rounded-3xl shadow-xl border border-white max-w-md w-full text-center">
             
-            <div class="text-center mb-8">
-                <span class="text-6xl block mb-3 animate-bounce">🍃</span>
-                <h2 class="text-4xl font-black text-gray-900 tracking-tight">Selamat Datang</h2>
-                <p class="text-base font-bold text-emerald-700 mt-2 max-w-sm mx-auto leading-relaxed">Masuk ke sistem pengelolaan bank sampah digital EcoDrop</p>
+            <div class="flex justify-center mb-4">
+                <div class="text-4xl bg-emerald-100 p-3 rounded-full">🍃</div>
             </div>
 
-            <x-auth-session-status class="mb-6 text-sm font-bold text-emerald-600" :status="session('status')" />
+            <h2 class="text-3xl font-bold text-gray-800 mb-1">Selamat Datang</h2>
+            <p class="text-emerald-700 text-sm font-semibold mb-6">Masuk ke sistem pengelolaan bank sampah digital EcoDrop</p>
 
-            <form method="POST" action="{{ route('login') }}" class="space-y-6">
+            <x-auth-session-status class="mb-4" :status="session('status')" />
+
+            <form method="POST" action="{{ route('login') }}" class="text-left">
                 @csrf
-                
-                <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">Alamat Email Nasabah</label>
-                    <input type="email" name="email" :value="old('email')" class="w-full bg-white/70 border-2 border-emerald-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-600 py-3.5 px-5 text-lg font-bold text-gray-900 transition-all shadow-sm" required autofocus autocomplete="username">
-                    <x-input-error :messages="$errors->get('email')" class="mt-2 text-sm font-bold" />
+
+                <div class="mb-4">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Alamat Email Nasabah</label>
+                    <input id="email" type="email" name="email" :value="old('email')" required autofocus class="w-full bg-white border border-emerald-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-700 shadow-sm">
+                    <x-input-error :messages="$errors->get('email')" class="mt-1" />
                 </div>
 
-                <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase tracking-widest mb-2">Kata Sandi / Password</label>
-                    <input type="password" name="password" class="w-full bg-white/70 border-2 border-emerald-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-600 py-3.5 px-5 text-lg font-bold text-gray-900 transition-all shadow-sm" required autocomplete="current-password">
-                    <x-input-error :messages="$errors->get('password')" class="mt-2 text-sm font-bold" />
+                <div class="mb-4">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Kata Sandi / Password</label>
+                    <input id="password" type="password" name="password" required class="w-full bg-white border border-emerald-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-700 shadow-sm">
+                    <x-input-error :messages="$errors->get('password')" class="mt-1" />
                 </div>
 
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 border-t border-gray-100">
-                    <label class="inline-flex items-center cursor-pointer group">
-                        <input type="checkbox" name="remember" class="rounded-lg border-2 border-emerald-300 text-emerald-600 focus:ring-emerald-500 w-6 h-6 transition-all">
-                        <span class="ms-3 text-base text-gray-700 font-extrabold group-hover:text-gray-900">Ingat Sesi Saya</span>
+                <div class="flex items-center justify-between text-xs font-semibold mb-6">
+                    <label class="inline-flex items-center text-gray-600">
+                        <input type="checkbox" name="remember" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 mr-2">
+                        Ingat Sesi Saya
                     </label>
-                    <a href="{{ route('register') }}" class="text-base font-black text-emerald-600 hover:text-emerald-500 underline transition-colors">Belum punya akun? Daftar &rarr;</a>
+                    <a href="{{ route('register') }}" class="text-emerald-600 hover:underline">Belum punya akun? Daftar &rarr;</a>
                 </div>
 
-                <div class="pt-2">
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xl py-4.5 rounded-2xl shadow-xl hover:shadow-emerald-600/30 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        Masuk Sekarang 🚀
-                    </button>
-                </div>
+                <button type="submit" class="w-full bg-[#00A884] hover:bg-[#008F6F] text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition transform hover:-translate-y-0.5 text-center">
+                    Masuk Sekarang 🚀
+                </button>
             </form>
         </div>
     </div>
